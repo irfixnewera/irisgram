@@ -31,6 +31,17 @@ android {
         }
     }
 
+    // Постоянный ключ подписи: обновления APK ставятся поверх без удаления приложения.
+    // Ключ лежит в репозитории — держите репозиторий приватным.
+    signingConfigs {
+        create("iris") {
+            storeFile = file("iris-release.jks")
+            storePassword = "irisgram123"
+            keyAlias = "iris"
+            keyPassword = "irisgram123"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -39,7 +50,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("iris")
         }
     }
 
